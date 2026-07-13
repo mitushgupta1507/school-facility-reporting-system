@@ -1,0 +1,17 @@
+const express = require("express");
+
+const router = express.Router();
+
+const {
+  createComment,
+  getComments,
+  deleteComment,
+} = require("../controllers/commentController");
+
+router.post("/", createComment);
+
+router.get("/:issueId", getComments);
+
+router.delete("/:id", deleteComment);
+
+module.exports = router;
