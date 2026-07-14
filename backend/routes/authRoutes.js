@@ -1,5 +1,16 @@
 const express = require("express");
 
+const router = express.Router();
+
+const { protect } = require("../middleware/authMiddleware");
+const validate = require("../middleware/validate");
+const { authLimiter } = require("../middleware/rateLimiter");
+
+const {
+  registerValidation,
+  loginValidation,
+} = require("../validators/authValidator");
+
 const {
   registerUser,
   loginUser,
@@ -9,25 +20,62 @@ const {
   logoutUser,
 } = require("../controllers/authController");
 
-const protect = require("../middleware/authMiddleware");
+/*
+=========================================
+Public Routes
+=========================================
+*/
 
-const router = express.Router();
+// Register User
+router.post(
+  "/register",
+  authLimiter,
+  registerValidation,
+  validate,
+  registerUser
+);
 
-/**
- * Public Routes
- */
-router.post("/register", registerUser);
-router.post("/login", loginUser);
+// Login User
+router.post(
+  "/login",
+  authLimiter,
+  loginValidation,
+  validate,
+  loginUser
+);
 
-/**
- * Protected Routes
- */
-router.get("/profile", protect, getProfile);
+/*
+=========================================
+Protected Routes
+=========================================
+*/
 
-router.put("/profile", protect, updateProfile);
+// Get Logged-in User Profile
+router.get(
+  "/profile",
+  protect,
+  getProfile
+);
 
-router.put("/change-password", protect, changePassword);
+// Update Profile
+router.put(
+  "/profile",
+  protect,
+  updateProfile
+);
 
-router.post("/logout", protect, logoutUser);
+// Change Password
+router.put(
+  "/change-password",
+  protect,
+  changePassword
+);
+
+// Logout
+router.post(
+  "/logout",
+  protect,
+  logoutUser
+);
 
 module.exports = router;

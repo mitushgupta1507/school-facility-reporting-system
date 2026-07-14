@@ -35,72 +35,50 @@ exports.getIssues = async (req, res) => {
       school,
       page = 1,
       limit = 10,
-      sort = "newest",
+      sort = "-createdAt",
     } = req.query;
 
-    const query = {
-      isDeleted: false,
-    };
+    const query = {};
 
-    // Search
     if (search) {
-      query.$or = [
-        {
-          issueTitle: {
-            $regex: search,
-            $options: "i",
-          },
-        },
-        {
-          description: {
-            $regex: search,
-            $options: "i",
-          },
-        },
-      ];
+      query.issueTitle = {
+        $regex: search,
+        $options: "i",
+      };
     }
 
-    // Filters
-    if (status) query.status = status;
+    if (status) {
+      query.status = status;
+    }
 
-    if (priority) query.priority = priority;
+    if (priority) {
+      query.priority = priority;
+    }
 
-    if (category) query.category = category;
+    if (category) {
+      query.category = category;
+    }
 
-    if (school) query.school = school;
-
-    // Sorting
-    let sortOption = {};
-
-    switch (sort) {
-      case "oldest":
-        sortOption = { createdAt: 1 };
-        break;
-
-      case "priority":
-        sortOption = { priority: -1 };
-        break;
-
-      default:
-        sortOption = { createdAt: -1 };
+    if (school) {
+      query.school = school;
     }
 
     const total = await Issue.countDocuments(query);
 
     const issues = await Issue.find(query)
-      .populate("school", "schoolName")
-      .populate("category", "categoryName")
-      .populate("reportedBy", "fullName email role")
-      .populate("assignedTo", "fullName email role")
-      .sort(sortOption)
-      .skip((Number(page) - 1) * Number(limit))
+      .populate("school")
+      .populate("category")
+      .populate("reportedBy", "-password")
+      .populate("assignedTo", "-password")
+      .sort(sort)
+      .skip((page - 1) * limit)
       .limit(Number(limit));
 
     res.status(200).json({
       success: true,
-      page: Number(page),
-      pages: Math.ceil(total / Number(limit)),
       total,
+      currentPage: Number(page),
+      totalPages: Math.ceil(total / limit),
       count: issues.length,
       issues,
     });

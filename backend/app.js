@@ -1,3 +1,7 @@
+const hpp = require("hpp");
+const xss = require("xss-clean");
+const { errorMiddleware } = require("./middleware/errorMiddleware");
+const userRoutes = require("./routes/userRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const commentRoutes = require("./routes/commentRoutes");
@@ -21,7 +25,8 @@ Security Middleware
 ===========================================
 */
 app.use(helmet());
-
+app.use(xss());
+app.use(hpp());
 /*
 ===========================================
 CORS Configuration
@@ -104,6 +109,7 @@ app.use("/api/issues", issueRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/users", userRoutes);
 /*
 ===========================================
 404 Handler
@@ -115,5 +121,9 @@ app.use((req, res) => {
     message: `Route ${req.originalUrl} not found.`,
   });
 });
+/*****************************************
+ Global Error Handler
+******************************************/
+app.use(errorMiddleware);
 
 module.exports = app;

@@ -1,44 +1,38 @@
 const jwt = require("jsonwebtoken");
-const asyncHandler = require("express-async-handler");
-
 const User = require("../models/User");
 
-const protect = asyncHandler(async (req, res, next) => {
-  let token;
-
-  // Check Authorization Header
-  if (
-    req.headers.authorization &&
-    req.headers.authorization.startsWith("Bearer ")
-  ) {
-    token = req.headers.authorization.split(" ")[1];
-  }
-
-  if (!token) {
-    return res.status(401).json({
-      success: false,
-      message: "Access denied. Token not provided.",
-    });
-  }
-
+/**
+ * Protect Routes
+ */
+exports.protect = async (req, res, next) => {
   try {
-    // Verify Token
+    let token;
+
+    // Check Authorization Header
+    if (
+      req.headers.authorization &&
+      req.headers.authorization.startsWith("Bearer")
+    ) {
+      token = req.headers.authorization.split(" ")[1];
+    }
+
+    if (!token) {
+      return res.status(401).json({
+        success: false,
+        message: "Not authorized. No token provided.",
+      });
+    }
+
+    // Verify JWT
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    // Get User (Password Excluded)
-    const user = await User.findById(decoded.id);
+    // Find User
+    const user = await User.findById(decoded.id).select("-password");
 
     if (!user) {
       return res.status(401).json({
         success: false,
-        message: "User not found.",
-      });
-    }
-
-    if (!user.isActive) {
-      return res.status(403).json({
-        success: false,
-        message: "Your account has been deactivated.",
+        message: "User no longer exists.",
       });
     }
 
@@ -51,6 +45,20 @@ const protect = asyncHandler(async (req, res, next) => {
       message: "Invalid or expired token.",
     });
   }
-});
+};
 
-module.exports = protect;
+/**
+ * Role Authorization
+ */
+exports.authorize = (...roles) => {
+  return (req, res, next) => {
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied.",
+      });
+    }
+
+    next();
+  };
+};

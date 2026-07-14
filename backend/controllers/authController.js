@@ -79,14 +79,28 @@ const loginUser = asyncHandler(async (req, res) => {
     email: email.toLowerCase(),
   }).select("+password");
 
+  console.log("====================================");
+  console.log("Searching Email :", email);
+  console.log("User Found :", !!user);
+
   if (!user) {
+    console.log("User not found");
+    console.log("====================================");
+
     return res.status(401).json({
       success: false,
       message: "Invalid email or password.",
     });
   }
 
+  console.log("Stored Email :", user.email);
+  console.log("Entered Password :", password);
+  console.log("Stored Password :", user.password);
+
   const isPasswordMatched = await user.comparePassword(password);
+
+  console.log("Password Matched :", isPasswordMatched);
+  console.log("====================================");
 
   if (!isPasswordMatched) {
     return res.status(401).json({
@@ -196,6 +210,82 @@ const logoutUser = asyncHandler(async (req, res) => {
     message: "Logout successful.",
   });
 });
+/**
+ * @desc Update User Role
+ * @route PATCH /api/users/:id/role
+ */
+exports.updateUserRole = async (req, res) => {
+  try {
+    const { role } = req.body;
+
+    const allowedRoles = ["Parent", "Teacher", "Admin"];
+
+    if (!allowedRoles.includes(role)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid role.",
+      });
+    }
+
+    const user = await User.findById(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+    }
+
+    user.role = role;
+
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: "User role updated successfully.",
+      user,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+/**
+ * @desc Activate / Deactivate User
+ * @route PATCH /api/users/:id/status
+ */
+exports.updateUserStatus = async (req, res) => {
+  try {
+    const { isActive } = req.body;
+
+    const user = await User.findById(req.params.id);
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found.",
+      });
+    }
+
+    user.isActive = isActive;
+
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: "User status updated successfully.",
+      user,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 
 module.exports = {
   registerUser,

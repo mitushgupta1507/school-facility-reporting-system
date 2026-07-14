@@ -1,6 +1,6 @@
 const Comment = require("../models/Comment");
 
-exports.createComment = async (req, res) => {
+exports.addComment = async (req, res) => {
   try {
     const comment = await Comment.create(req.body);
 

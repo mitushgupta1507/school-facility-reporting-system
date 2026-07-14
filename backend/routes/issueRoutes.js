@@ -13,24 +13,60 @@ const {
   dashboardStats,
 } = require("../controllers/issueController");
 
-// Dashboard
-router.get("/dashboard/stats", dashboardStats);
+const {
+  protect,
+  authorize,
+} = require("../middleware/authMiddleware");
 
-// CRUD
-router.post("/", createIssue);
+/*
+=========================================
+Public Routes
+=========================================
+*/
 
 router.get("/", getIssues);
-
+router.get("/dashboard/stats", dashboardStats);
 router.get("/:id", getIssue);
 
-router.put("/:id", updateIssue);
+/*
+=========================================
+Protected Routes
+=========================================
+*/
 
-router.delete("/:id", deleteIssue);
+router.post(
+  "/",
+  protect,
+  authorize("Parent", "Teacher", "Admin"),
+  createIssue
+);
 
-// Status Update
-router.patch("/:id/status", updateStatus);
+router.put(
+  "/:id",
+  protect,
+  authorize("Teacher", "Admin"),
+  updateIssue
+);
 
-// Assign Staff
-router.patch("/:id/assign", assignIssue);
+router.delete(
+  "/:id",
+  protect,
+  authorize("Admin"),
+  deleteIssue
+);
+
+router.patch(
+  "/:id/status",
+  protect,
+  authorize("Teacher", "Admin"),
+  updateStatus
+);
+
+router.patch(
+  "/:id/assign",
+  protect,
+  authorize("Admin"),
+  assignIssue
+);
 
 module.exports = router;
