@@ -8,7 +8,7 @@ const PageHeader = ({
   action = null,
 }) => {
   return (
-    <section className="relative overflow-hidden rounded-[36px] border border-white/60 bg-white/70 p-8 shadow-[0_20px_60px_rgba(15,23,42,.08)] backdrop-blur-3xl md:p-10">
+   <section className="relative rounded-[36px] border border-white/60 bg-white/70 p-8 shadow-[0_20px_60px_rgba(15,23,42,.08)] backdrop-blur-3xl md:p-10">
       <div className="absolute -left-16 -top-16 h-52 w-52 rounded-full bg-indigo-500/10 blur-3xl" />
 
       <div className="absolute -right-16 -bottom-16 h-60 w-60 rounded-full bg-cyan-400/10 blur-3xl" />
@@ -39,7 +39,7 @@ const PageHeader = ({
                         : "text-slate-500"
                     }`}
                   >
-                    {item}
+                    {item.label}
                   </span>
 
                   {index !== breadcrumbs.length - 1 && (
@@ -62,7 +62,7 @@ const PageHeader = ({
             transition={{
               duration: 0.4,
             }}
-            className="text-4xl font-black tracking-tight text-slate-900 md:text-5xl"
+            className="pl-1 text-4xl font-extrabold tracking-normal text-slate-900 md:text-5xl"
           >
             {title}
           </motion.h1>

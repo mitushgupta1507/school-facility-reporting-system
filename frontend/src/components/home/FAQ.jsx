@@ -1,13 +1,9 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
-  Accordion,
-  AccordionItem,
-  AccordionItemHeading,
-  AccordionItemButton,
-  AccordionItemPanel,
-} from "react-accessible-accordion";
-
-import "react-accessible-accordion/dist/fancy-example.css";
+  HiChevronDown,
+  HiChevronUp,
+} from "react-icons/hi";
 
 const faqs = [
   {
@@ -43,17 +39,19 @@ const faqs = [
 ];
 
 const FAQ = () => {
+  const [openIndex, setOpenIndex] = useState(0);
+
   return (
     <section className="relative overflow-hidden py-28">
       <div className="absolute left-0 top-0 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl" />
 
-      <div className="absolute right-0 bottom-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
+      <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
 
       <div className="mx-auto max-w-5xl px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 70 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: .7 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
           className="mb-20 text-center"
         >
@@ -71,37 +69,75 @@ const FAQ = () => {
           </p>
         </motion.div>
 
-        <Accordion allowZeroExpanded preExpanded={[0]}>
-          {faqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: .45,
-                delay: index * .08,
-              }}
-              viewport={{ once: true }}
-            >
-              <AccordionItem
-                uuid={index}
-                className="mb-5 overflow-hidden rounded-3xl border border-white/60 bg-white/75 shadow-xl backdrop-blur-3xl"
-              >
-                <AccordionItemHeading>
-                  <AccordionItemButton className="cursor-pointer px-8 py-6 text-left text-xl font-bold text-slate-900 transition hover:bg-slate-50">
-                    {faq.question}
-                  </AccordionItemButton>
-                </AccordionItemHeading>
+        <div className="space-y-5">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
 
-                <AccordionItemPanel>
-                  <div className="px-8 pb-8 leading-8 text-slate-600">
-                    {faq.answer}
-                  </div>
-                </AccordionItemPanel>
-              </AccordionItem>
-            </motion.div>
-          ))}
-        </Accordion>
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.45,
+                  delay: index * 0.08,
+                }}
+                className="overflow-hidden rounded-3xl border border-white/60 bg-white/75 shadow-xl backdrop-blur-3xl"
+              >
+                <button
+                  onClick={() =>
+                    setOpenIndex(isOpen ? -1 : index)
+                  }
+                  className="flex w-full items-center justify-between px-8 py-6 text-left"
+                >
+                  <span className="text-xl font-bold text-slate-900">
+                    {faq.question}
+                  </span>
+
+                  {isOpen ? (
+                    <HiChevronUp
+                      size={26}
+                      className="text-indigo-600"
+                    />
+                  ) : (
+                    <HiChevronDown
+                      size={26}
+                      className="text-slate-500"
+                    />
+                  )}
+                </button>
+
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div
+                      initial={{
+                        height: 0,
+                        opacity: 0,
+                      }}
+                      animate={{
+                        height: "auto",
+                        opacity: 1,
+                      }}
+                      exit={{
+                        height: 0,
+                        opacity: 0,
+                      }}
+                      transition={{
+                        duration: 0.35,
+                      }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-8 pb-8 leading-8 text-slate-600">
+                        {faq.answer}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

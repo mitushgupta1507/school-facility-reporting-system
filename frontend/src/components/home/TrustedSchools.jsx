@@ -1,11 +1,10 @@
 import { motion } from "framer-motion";
 import {
-  HiOutlineOfficeBuilding,
+  HiOutlineBuildingOffice2,
   HiOutlineUserGroup,
   HiOutlineAcademicCap,
-  HiOutlineBadgeCheck,
-} from "react-icons/hi";
-
+  HiOutlineCheckBadge,
+} from "react-icons/hi2";
 const logos = [
   "Delhi Public School",
   "Kendriya Vidyalaya",
@@ -61,10 +60,10 @@ const TrustedSchools = () => {
             >
               <div className="mb-5 flex justify-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg">
-                  {index % 4 === 0 && <HiOutlineOfficeBuilding size={30} />}
+                  {index % 4 === 0 && <HiOutlineBuildingOffice2 size={30} />}
                   {index % 4 === 1 && <HiOutlineAcademicCap size={30} />}
                   {index % 4 === 2 && <HiOutlineUserGroup size={30} />}
-                  {index % 4 === 3 && <HiOutlineBadgeCheck size={30} />}
+                  {index % 4 === 3 && <HiOutlineCheckBadge size={30} />}
                 </div>
               </div>
 

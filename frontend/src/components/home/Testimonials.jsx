@@ -3,9 +3,8 @@ import Marquee from "react-fast-marquee";
 import {
   HiStar,
   HiOutlineUserCircle,
-  HiOutlineBadgeCheck,
-} from "react-icons/hi";
-
+  HiOutlineCheckBadge,
+} from "react-icons/hi2";
 const testimonials = [
   {
     name: "Riya Sharma",
@@ -64,9 +63,9 @@ const Card = ({ item }) => (
         </div>
       </div>
 
-      <HiOutlineBadgeCheck
-        size={28}
-        className="text-emerald-500"
+      <HiOutlineCheckBadge
+          size={28}
+          className="text-emerald-500"
       />
     </div>
 

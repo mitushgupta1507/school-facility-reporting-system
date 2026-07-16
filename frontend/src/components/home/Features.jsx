@@ -1,29 +1,29 @@
 import { motion } from "framer-motion";
 import CountUp from "react-countup";
 import {
-  HiOutlineClipboardList,
-  HiOutlinePhotograph,
+  HiOutlineClipboardDocumentList,
+  HiOutlinePhoto,
   HiOutlineClock,
   HiOutlineBell,
   HiOutlineChartPie,
   HiOutlineShieldCheck,
   HiOutlineUsers,
   HiOutlineSparkles,
-} from "react-icons/hi";
+} from "react-icons/hi2";
 
 const features = [
   {
     title: "Report Issues",
     description:
       "Report damaged classrooms, benches, toilets, electrical faults and infrastructure issues within seconds.",
-    icon: HiOutlineClipboardList,
+    icon: HiOutlineClipboardDocumentList,
     color: "from-indigo-600 to-blue-600",
   },
   {
     title: "Upload Images",
     description:
       "Attach multiple images for better verification and quicker maintenance decisions.",
-    icon: HiOutlinePhotograph,
+    icon: HiOutlinePhoto,
     color: "from-sky-500 to-cyan-500",
   },
   {

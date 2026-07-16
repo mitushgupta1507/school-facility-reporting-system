@@ -1,13 +1,12 @@
 import { motion } from "framer-motion";
-import Marquee from "react-fast-marquee";
 import {
   HiOutlineShieldCheck,
   HiOutlineSparkles,
-  HiOutlineLightningBolt,
-  HiOutlineClipboardCheck,
+  HiOutlineBolt,
+  HiOutlineClipboardDocumentList,
   HiOutlineClock,
   HiOutlineChartBar,
-} from "react-icons/hi";
+} from "react-icons/hi2";
 
 const items = [
   {
@@ -15,7 +14,7 @@ const items = [
     title: "100% Secure",
   },
   {
-    icon: HiOutlineClipboardCheck,
+    icon: HiOutlineClipboardDocumentList,
     title: "Real-Time Tracking",
   },
   {
@@ -27,7 +26,7 @@ const items = [
     title: "Instant Updates",
   },
   {
-    icon: HiOutlineLightningBolt,
+    icon: HiOutlineBolt,
     title: "Fast Reporting",
   },
   {
@@ -38,7 +37,7 @@ const items = [
 
 const TrustedStats = () => {
   return (
-    <section className="relative py-8">
+    <section className="relative py-8 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0 }}
@@ -47,12 +46,8 @@ const TrustedStats = () => {
           viewport={{ once: true }}
           className="overflow-hidden rounded-[34px] border border-white/60 bg-white/70 shadow-2xl backdrop-blur-3xl"
         >
-          <Marquee
-            speed={45}
-            gradient={false}
-            pauseOnHover
-          >
-            {items.map((item, index) => {
+          <div className="animate-marquee flex w-max">
+            {[...items, ...items].map((item, index) => {
               const Icon = item.icon;
 
               return (
@@ -76,7 +71,7 @@ const TrustedStats = () => {
                 </div>
               );
             })}
-          </Marquee>
+          </div>
         </motion.div>
       </div>
     </section>

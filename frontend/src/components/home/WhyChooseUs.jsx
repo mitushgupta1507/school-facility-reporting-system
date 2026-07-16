@@ -2,12 +2,12 @@ import { motion } from "framer-motion";
 import Tilt from "react-parallax-tilt";
 import {
   HiOutlineShieldCheck,
-  HiOutlineLightningBolt,
-  HiOutlineChartSquareBar,
+  HiOutlineBolt,
+  HiOutlinePresentationChartBar,
   HiOutlineClock,
   HiOutlineUserGroup,
-  HiOutlineBadgeCheck,
-} from "react-icons/hi";
+  HiOutlineCheckBadge,
+} from "react-icons/hi2";
 
 const cards = [
   {
@@ -18,15 +18,14 @@ const cards = [
     gradient: "from-indigo-600 to-blue-600",
   },
   {
-    icon: HiOutlineLightningBolt,
+    icon: HiOutlineBolt,
     title: "Lightning Fast",
     description:
       "Report school infrastructure issues within seconds using a modern and intuitive interface.",
     gradient: "from-blue-500 to-cyan-500",
   },
   {
-    icon: HiOutlineChartSquareBar,
-    title: "Powerful Analytics",
+    icon: HiOutlinePresentationChartBar,
     description:
       "Gain valuable insights with interactive dashboards and comprehensive statistics.",
     gradient: "from-violet-500 to-purple-600",
@@ -46,7 +45,7 @@ const cards = [
     gradient: "from-emerald-500 to-green-600",
   },
   {
-    icon: HiOutlineBadgeCheck,
+    icon: HiOutlineCheckBadge,
     title: "Transparent Process",
     description:
       "Every maintenance activity is tracked to ensure accountability and complete transparency.",

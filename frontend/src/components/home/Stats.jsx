@@ -2,17 +2,17 @@ import { motion } from "framer-motion";
 import CountUp from "react-countup";
 import Marquee from "react-fast-marquee";
 import {
-  HiOutlineOfficeBuilding,
-  HiOutlineClipboardCheck,
+  HiOutlineBuildingOffice2,
+  HiOutlineClipboardDocumentCheck,
   HiOutlineClock,
   HiOutlineCheckCircle,
   HiOutlineUserGroup,
   HiOutlineChartBar,
-} from "react-icons/hi";
+} from "react-icons/hi2";
 
 const stats = [
   {
-    icon: HiOutlineOfficeBuilding,
+    icon: HiOutlineBuildingOffice2,
     value: 250,
     suffix: "+",
     label: "Schools",
@@ -26,7 +26,7 @@ const stats = [
     color: "from-cyan-500 to-sky-500",
   },
   {
-    icon: HiOutlineClipboardCheck,
+    icon: HiOutlineClipboardDocumentCheck,
     value: 6200,
     suffix: "+",
     label: "Issues Reported",

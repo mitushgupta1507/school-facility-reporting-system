@@ -16,9 +16,9 @@ const DataTable = ({
         opacity: 1,
         y: 0,
       }}
-      className="overflow-hidden rounded-[32px] border border-slate-200 bg-white/80 shadow-[0_20px_60px_rgba(15,23,42,.08)] backdrop-blur-3xl"
+      className="rounded-[32px] border border-slate-200 bg-white/80 shadow-[0_20px_60px_rgba(15,23,42,.08)] backdrop-blur-3xl"
     >
-      <div className="overflow-x-auto">
+     <div className="overflow-x-auto px-4">
         <table className="w-full min-w-[900px]">
           <thead className="bg-slate-50">
             <tr>
